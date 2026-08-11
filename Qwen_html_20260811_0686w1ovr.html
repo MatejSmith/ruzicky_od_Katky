@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Růžičky od Katky — ručne robené ruže zo stuhy</title>
+<meta name="description" content="Nezvädnúce ruže ručne šité zo saténových stúh. Vyskladaj si vlastnú kyticu až zo 100 ruží. Čerstvý handmade obchodík od Katky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Caveat:wght@400;600;700&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4EE; --paper:#F6E7DE; --card:#FFFDF9;
+  --ink:#3B2230; --ink-soft:#6E5360;
+  --rose:#C94F6D; --rose-deep:#9E2F4C; --blush:#F4D3DA; --blush-2:#FBE9EC;
+  --sage:#8FA785; --gold:#C49A5A; --plum:#2E1822;
+  --ff-disp:'Cormorant Garamond',serif; --ff-hand:'Caveat',cursive; --ff-body:'Karla',sans-serif;
+  --sh:0 14px 34px rgba(62,26,44,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--cream);color:var(--ink);font-size:16.5px;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--blush);color:var(--rose-deep)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+[id]{scroll-margin-top:84px}
+
+/* ---------- noise & petals ---------- */
+.noise{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-6vh;background:radial-gradient(circle at 30% 25%,#F9DCE2,#EFAFBD);
+  border-radius:72% 28% 62% 38%/58% 42% 72% 28%;opacity:.8;
+  animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{
+  0%{transform:translate(0,-6vh) rotate(0deg)}
+  50%{transform:translate(var(--sw),50vh) rotate(200deg)}
+  100%{transform:translate(calc(var(--sw)*-.6),108vh) rotate(420deg)}
+}
+
+/* ---------- top ribbon ---------- */
+.topline{background:var(--rose-deep);color:#FBEFF1;text-align:center;font-size:.78rem;letter-spacing:.06em;padding:.5rem 1rem}
+.topline b{color:#F7D9DF}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(251,244,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(158,47,76,.12);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(62,26,44,.1)}
+.hwrap{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:1.4rem;padding:.8rem 1.4rem}
+.logo{display:flex;align-items:center;gap:.7rem}
+.logo svg{width:42px;height:42px;flex:none;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.logo-name{font-family:var(--ff-disp);font-size:1.45rem;font-weight:700;line-height:1;color:var(--rose-deep)}
+.logo-name em{display:block;font-family:var(--ff-hand);font-style:normal;font-size:.95rem;color:var(--gold);font-weight:600;letter-spacing:.03em}
+nav.main{display:flex;gap:1.7rem;margin-left:auto}
+nav.main a{font-size:.92rem;font-weight:600;letter-spacing:.03em;color:var(--ink-soft);position:relative;padding:.3rem 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rose);transition:width .3s}
+nav.main a:hover{color:var(--rose-deep)}
+nav.main a:hover::after{width:100%}
+.hactions{display:flex;align-items:center;gap:.7rem;margin-left:1rem}
+.cart-btn{position:relative;display:flex;align-items:center;gap:.5rem;background:var(--plum);color:var(--cream);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem;letter-spacing:.04em;transition:transform .2s,background .2s;white-space:nowrap}
+.cart-btn:hover{background:var(--rose-deep);transform:translateY(-2px)}
+.cart-count{background:var(--rose);min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-size:.75rem;padding:0 5px}
+.cart-count.bump{animation:bump .45s}
+@keyframes bump{35%{transform:scale(1.45)}}
+.burger{display:none;flex-direction:column;gap:5px;padding:.4rem}
+.burger span{width:24px;height:2px;background:var(--plum)}
+.mnav{display:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--rose-deep);color:#FFF6F0;font-weight:700;font-size:.92rem;letter-spacing:.05em;padding:.95rem 1.7rem;border-radius:6px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 8px 18px rgba(158,47,76,.28)}
+.btn:hover{background:var(--rose);transform:translateY(-3px);box-shadow:0 14px 26px rgba(158,47,76,.32)}
+.btn.ghost{background:transparent;color:var(--rose-deep);box-shadow:none;border:1.5px solid var(--rose-deep)}
+.btn.ghost:hover{background:var(--blush-2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;max-width:1220px;margin:0 auto;padding:4.5rem 1.4rem 5.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;z-index:2}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem}
+.eyebrow::before{content:"";width:38px;height:1.5px;background:var(--gold)}
+.hero h1{font-family:var(--ff-disp);font-weight:600;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.04;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--rose-deep)}
+.lines .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.lines .ln>span{display:inline-block;transform:translateY(115%);transition:transform .95s cubic-bezier(.2,.75,.2,1)}
+.lines.in .ln:nth-child(2)>span{transition-delay:.12s}
+.lines.in .ln:nth-child(3)>span{transition-delay:.24s}
+.lines.in .ln>span{transform:none}
+.hero p.lead{margin:1.6rem 0 2.1rem;max-width:44ch;color:var(--ink-soft);font-size:1.06rem}
+.hero p.lead b{color:var(--rose-deep)}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.hero-note{font-family:var(--ff-hand);font-size:1.35rem;color:var(--rose);transform:rotate(-2deg);margin-left:.4rem}
+.trust{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.6rem;padding-top:1.6rem;border-top:1px dashed rgba(158,47,76,.3)}
+.trust div{font-size:.85rem;color:var(--ink-soft)}
+.trust b{display:block;font-family:var(--ff-disp);font-size:1.35rem;color:var(--rose-deep);font-weight:700}
+
+/* postcards */
+.postcards{position:relative;height:560px}
+.pcard{position:absolute;background:var(--card);padding:.7rem .7rem 1rem;box-shadow:var(--sh);transition:transform .4s cubic-bezier(.2,.8,.3,1),box-shadow .4s}
+.pcard img{filter:sepia(.28) saturate(1.25) brightness(1.04) hue-rotate(-10deg)}
+.pcard figcaption{font-family:var(--ff-hand);font-size:1.15rem;text-align:center;color:var(--ink-soft);padding-top:.5rem}
+.pcard .tape{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);width:96px;height:28px;background:rgba(244,211,218,.85);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.pcard:hover{transform:scale(1.05) rotate(0deg)!important;z-index:9;box-shadow:0 24px 48px rgba(62,26,44,.22)}
+.p1{top:0;left:6%;transform:rotate(-6deg);width:46%;z-index:2}
+.p2{top:22%;right:2%;transform:rotate(4deg);width:44%;z-index:3}
+.p3{bottom:0;left:20%;transform:rotate(-2deg);width:48%;z-index:4}
+.seal{position:absolute;top:-38px;right:16%;z-index:6;width:112px;height:112px}
+.seal svg{width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--blush);overflow:hidden;border-block:1px solid rgba(158,47,76,.15);position:relative;z-index:2}
+.marquee-track{display:flex;width:max-content;animation:mar 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{padding:.8rem 1.6rem;font-family:var(--ff-disp);font-style:italic;font-size:1.15rem;color:var(--rose-deep);white-space:nowrap}
+@keyframes mar{to{transform:translateX(-50%)}}
+
+/* ---------- section scaffolding ---------- */
+.sec{max-width:1220px;margin:0 auto;padding:6rem 1.4rem;position:relative;z-index:2}
+.sec-head{margin-bottom:3rem;max-width:680px}
+.sec-head h2{font-family:var(--ff-disp);font-weight:600;font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.1}
+.sec-head h2 em{font-style:italic;color:var(--rose-deep)}
+.sec-head .sub{margin-top:1rem;color:var(--ink-soft)}
+.hand-note{font-family:var(--ff-hand);color:var(--rose);font-size:1.3rem;transform:rotate(-1.5deg);display:inline-block}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- shop ---------- */
+.shop-bar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:2.2rem}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap}
+.chip{padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid rgba(158,47,76,.3);font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);transition:all .25s}
+.chip:hover{border-color:var(--rose-deep);color:var(--rose-deep)}
+.chip.on{background:var(--rose-deep);border-color:var(--rose-deep);color:#FFF3F0;box-shadow:0 6px 14px rgba(158,47,76,.3)}
+.sortsel{font-family:var(--ff-body);font-size:.88rem;font-weight:600;padding:.55rem 1rem;border-radius:6px;border:1.5px solid rgba(158,47,76,.3);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.8rem}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid rgba(158,47,76,.1);border-radius:8px;overflow:hidden;transition:transform .35s,box-shadow .35s;animation:cardIn .5s both}
+.card:hover{transform:translateY(-7px);box-shadow:var(--sh)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;filter:sepia(.28) saturate(1.25) brightness(1.04) hue-rotate(-10deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-img img{transform:scale(1.09)}
+.badge{position:absolute;top:.9rem;left:.9rem;background:var(--plum);color:var(--cream);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .7rem;border-radius:3px}
+.badge.gold{background:var(--gold)}
+.card-body{padding:1.2rem 1.2rem 1.4rem}
+.card-cat{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.card-body h3{font-family:var(--ff-disp);font-size:1.45rem;font-weight:700;margin:.3rem 0 .35rem;line-height:1.15}
+.card-body p{font-size:.87rem;color:var(--ink-soft);min-height:2.6em}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.price{font-family:var(--ff-disp);font-size:1.5rem;font-weight:700;color:var(--rose-deep)}
+.add-btn{background:var(--blush);color:var(--rose-deep);font-weight:700;font-size:.83rem;letter-spacing:.05em;padding:.6rem 1.1rem;border-radius:999px;transition:all .25s;white-space:nowrap}
+.add-btn:hover{background:var(--rose-deep);color:#FFF3F0;transform:scale(1.05)}
+.add-btn.added{background:var(--sage);color:#fff}
+
+/* ---------- process (sticky) ---------- */
+.process-band{background:var(--paper);border-block:1px solid rgba(158,47,76,.12)}
+.process{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.process-left{position:sticky;top:110px;align-self:start}
+.process-left .pic{margin-top:2rem;position:relative;width:78%;background:var(--card);padding:.7rem .7rem 1rem;box-shadow:var(--sh);transform:rotate(-3deg)}
+.process-left .pic img{filter:sepia(.28) saturate(1.25) hue-rotate(-10deg)}
+.process-left .pic .tape{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(2deg);width:90px;height:26px;background:rgba(201,79,109,.35)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;padding:2.3rem 0;border-bottom:1px dashed rgba(158,47,76,.28)}
+.step:last-child{border:none}
+.step-num{font-family:var(--ff-disp);font-size:3.6rem;font-weight:600;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--rose);opacity:.85}
+.step h3{font-family:var(--ff-disp);font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+.step p{color:var(--ink-soft);font-size:.95rem}
+.kb{overflow:hidden;margin-top:1rem;border-radius:6px}
+.kb img{filter:sepia(.28) saturate(1.25) hue-rotate(-10deg);animation:kburns 14s ease-in-out infinite alternate}
+@keyframes kburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+
+/* ---------- BUILDER ---------- */
+.build-band{background:linear-gradient(180deg,var(--cream),var(--blush-2))}
+.build-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:start}
+.bpanel{background:var(--card);border:1px solid rgba(158,47,76,.14);border-radius:10px;padding:1.6rem 1.7rem;box-shadow:var(--sh);margin-bottom:1.4rem}
+.bpanel h3{font-family:var(--ff-disp);font-size:1.4rem;font-weight:700;margin-bottom:.4rem;display:flex;gap:.7rem;align-items:center}
+.bpanel .hint{font-size:.83rem;color:var(--ink-soft);margin-bottom:1.1rem}
+.stepdot{width:30px;height:30px;flex:none;border-radius:50%;background:var(--rose-deep);color:#fff;display:grid;place-items:center;font-family:var(--ff-body);font-size:.88rem;font-weight:700}
+
+/* OPRAVENÝ výber počtu — žiadny prekryv */
+.qty-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.qty-big{flex:none;width:140px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.qty-big #qtyNum{display:block;font-family:var(--ff-disp);font-size:3rem;font-weight:700;color:var(--rose-deep);line-height:1.1;white-space:nowrap}
+.qty-big small{display:block;margin-top:.45rem;font-family:var(--ff-body);font-size:.8rem;font-weight:700;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:160px;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--rose-deep) var(--fill,6%),var(--blush) var(--fill,6%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--rose-deep);border:5px solid #fff;box-shadow:0 3px 10px rgba(158,47,76,.4);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--rose-deep);border:5px solid #fff;box-shadow:0 3px 10px rgba(158,47,76,.4)}
+.qchips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
+.qchip{padding:.45rem 1rem;border-radius:999px;border:1.5px solid rgba(158,47,76,.3);font-size:.83rem;font-weight:700;color:var(--ink-soft);transition:all .2s}
+.qchip:hover{border-color:var(--rose-deep);color:var(--rose-deep)}
+.qchip.on{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.tier-note{font-size:.8rem;color:var(--gold);font-weight:700;margin-top:.9rem}
+.opts{display:flex;gap:.6rem;flex-wrap:wrap}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;padding:.55rem 1.05rem;border-radius:999px;border:1.5px solid rgba(158,47,76,.3);font-size:.86rem;font-weight:600;color:var(--ink-soft);transition:all .2s;cursor:pointer}
+.opt input:checked+span{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff;box-shadow:0 5px 12px rgba(158,47,76,.3)}
+.opt span:hover{border-color:var(--rose-deep)}
+.swrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.swb{width:40px;height:40px;border-radius:50%;border:2px solid rgba(62,26,44,.15);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.swb:hover{transform:scale(1.12)}
+.swb.on{box-shadow:0 0 0 3px var(--cream),0 0 0 5.5px var(--rose-deep)}
+.swb.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.swname{font-size:.85rem;color:var(--ink-soft);margin-top:.6rem;min-height:1.3em}
+.swname b{color:var(--rose-deep)}
+#row2{display:none;margin-top:1rem;padding-top:1rem;border-top:1px dashed rgba(158,47,76,.25)}
+#row2.show{display:block;animation:cardIn .4s}
+.wrapgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.wrapopt input{position:absolute;opacity:0}
+.wo{border:1.5px solid rgba(158,47,76,.25);border-radius:8px;padding:.9rem .9rem;cursor:pointer;transition:all .2s;background:#fff;height:100%}
+.wo b{display:block;font-family:var(--ff-disp);font-size:1.1rem;line-height:1.15}
+.wo span{font-size:.8rem;font-weight:700;color:var(--gold)}
+.wo em{display:block;font-style:normal;font-size:.75rem;color:var(--ink-soft);margin-top:.25rem}
+.wrapopt input:checked+.wo{border-color:var(--rose-deep);background:var(--blush-2);box-shadow:0 6px 14px rgba(158,47,76,.18)}
+.extra input{position:absolute;opacity:0}
+.extra span{display:inline-flex;gap:.5rem;align-items:center;padding:.55rem 1.05rem;border-radius:999px;border:1.5px solid rgba(158,47,76,.3);font-size:.85rem;font-weight:600;color:var(--ink-soft);transition:all .2s;cursor:pointer}
+.extra b{color:var(--gold)}
+.extra input:checked+span{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.extra input:checked+span b{color:#FBD9E1}
+textarea,.tinput{width:100%;font-family:var(--ff-body);font-size:.95rem;padding:.8rem 1rem;border:1.5px solid rgba(158,47,76,.25);border-radius:6px;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus,.tinput:focus{outline:none;border-color:var(--rose-deep);box-shadow:0 0 0 3px rgba(201,79,109,.15)}
+.bq-card{position:sticky;top:100px;background:var(--card);border:1px solid rgba(158,47,76,.2);border-radius:12px;padding:1.8rem;box-shadow:var(--sh)}
+.bq-card>h3{font-family:var(--ff-hand);font-size:1.8rem;color:var(--rose-deep);text-align:center;margin-bottom:1.2rem}
+.bq-circle{width:min(270px,100%);aspect-ratio:1;margin:0 auto;position:relative;background:radial-gradient(circle at 50% 42%,#EDF2E6,#DCE6D4 68%,#C8D6BC);border-radius:50%;box-shadow:inset 0 0 0 8px rgba(255,255,255,.55),0 12px 28px rgba(62,26,44,.14)}
+.fl{position:absolute;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px rgba(46,24,34,.22);transition:background .3s}
+.bsum{margin-top:1.4rem}
+.bsum .row{display:flex;justify-content:space-between;gap:.8rem;font-size:.9rem;padding:.5rem 0;border-bottom:1px dotted rgba(158,47,76,.3)}
+.bsum .row span:first-child{color:var(--ink-soft)}
+.bsum .row b{text-align:right;font-weight:700}
+.bdot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-left:.25rem;border:1px solid rgba(0,0,0,.15)}
+.bmsg{font-family:var(--ff-hand);font-size:1.3rem;text-align:center;color:var(--ink);margin-top:.8rem;line-height:1.3}
+.bprice{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(158,47,76,.2)}
+.bprice .prow{display:flex;justify-content:space-between;font-size:.87rem;color:var(--ink-soft);padding:.15rem 0}
+.bprice .ptotal{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--ff-disp);font-weight:700;font-size:1.7rem;margin-top:.5rem}
+.bprice .ptotal span:last-child{color:var(--rose-deep)}
+.save-tag{display:inline-block;background:#EFE7D6;color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.05em;border-radius:4px;padding:.25rem .6rem;margin-top:.4rem}
+.bq-add{width:100%;justify-content:center;margin-top:1.2rem;font-size:1rem}
+.bq-note{text-align:center;font-size:.8rem;color:var(--ink-soft);margin-top:.9rem}
+
+/* ---------- testimonials ---------- */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.note{background:var(--card);padding:2rem 1.8rem 1.6rem;box-shadow:var(--sh);position:relative;transition:transform .35s}
+.note::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:86px;height:24px;background:rgba(196,154,90,.4)}
+.note:nth-child(1){transform:rotate(-2.2deg)}
+.note:nth-child(2){transform:rotate(1.4deg);margin-top:1.8rem}
+.note:nth-child(3){transform:rotate(-1.2deg)}
+.note:hover{transform:rotate(0) scale(1.03);z-index:5}
+.stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.8rem}
+.note blockquote{font-family:var(--ff-disp);font-style:italic;font-size:1.18rem;line-height:1.45;color:var(--ink)}
+.note cite{display:block;font-style:normal;font-family:var(--ff-hand);font-size:1.3rem;color:var(--rose);margin-top:1rem}
+
+/* ---------- about ---------- */
+.about-band{background:var(--blush-2);border-block:1px solid rgba(158,47,76,.12)}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:center}
+.about-pic{position:relative;background:var(--card);padding:.8rem .8rem 1.2rem;box-shadow:var(--sh);transform:rotate(-2.5deg)}
+.about-pic img{filter:sepia(.3) saturate(1.2) hue-rotate(-10deg)}
+.about-pic .tape{position:absolute;width:92px;height:26px;background:rgba(244,211,218,.9)}
+.about-pic .t1{top:-12px;left:-22px;transform:rotate(-40deg)}
+.about-pic .t2{bottom:18px;right:-26px;transform:rotate(-38deg)}
+.about h2{font-family:var(--ff-disp);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:600;margin-bottom:1.2rem}
+.about h2 em{font-style:italic;color:var(--rose-deep)}
+.about p{color:var(--ink-soft);margin-bottom:1rem;max-width:56ch}
+.sign{font-family:var(--ff-hand);font-size:2rem;color:var(--rose-deep);transform:rotate(-2deg);display:inline-block;margin-top:.6rem}
+.facts{display:flex;gap:2.4rem;margin-top:2rem;flex-wrap:wrap}
+.facts b{display:block;font-family:var(--ff-disp);font-size:2rem;color:var(--rose-deep);font-weight:700;line-height:1}
+.facts span{font-size:.82rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+/* ---------- faq ---------- */
+.faq-wrap{max-width:760px}
+.faq-item{border-bottom:1px solid rgba(158,47,76,.2)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:1.35rem 0;font-family:var(--ff-disp);font-size:1.3rem;font-weight:700;color:var(--ink);transition:color .2s}
+.faq-q:hover{color:var(--rose-deep)}
+.faq-q .pl{font-size:1.5rem;font-weight:400;color:var(--rose);transition:transform .35s;line-height:1}
+.faq-item.open .pl{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{color:var(--ink-soft);padding-bottom:1.4rem;max-width:60ch}
+
+/* ---------- footer ---------- */
+footer{background:var(--plum);color:#E9D3DA;margin-top:4rem;position:relative;z-index:2}
+.fwrap{max-width:1220px;margin:0 auto;padding:4.5rem 1.4rem 2rem;display:grid;grid-template-columns:1.3fr .7fr .8fr 1.1fr;gap:3rem}
+footer h4{font-family:var(--ff-disp);font-size:1.25rem;color:#FBEFF1;margin-bottom:1.1rem}
+footer p,footer li{font-size:.9rem;color:#C9A6B3;line-height:1.9}
+footer ul{list-style:none}
+footer a:hover{color:#F6CBD6;text-decoration:underline}
+.flogo{font-family:var(--ff-disp);font-size:1.7rem;font-weight:700;color:#FBEFF1}
+.flogo em{font-family:var(--ff-hand);font-style:normal;font-size:1.1rem;color:var(--gold)}
+.nlrow{display:flex;gap:.5rem;margin-top:.8rem}
+.nlrow input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(246,207,216,.3);border-radius:6px;padding:.7rem .9rem;color:#FBEFF1;font-family:var(--ff-body);font-size:.9rem}
+.nlrow input::placeholder{color:#A87D8D}
+.nlrow button{background:var(--rose);color:#fff;border-radius:6px;padding:.7rem 1.2rem;font-weight:700;font-size:.85rem;transition:background .2s}
+.nlrow button:hover{background:var(--rose-deep)}
+.fbottom{border-top:1px solid rgba(246,207,216,.15);text-align:center;padding:1.3rem;font-size:.82rem;color:#A87D8D}
+
+/* ---------- cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(46,24,34,.5);opacity:0;pointer-events:none;transition:opacity .35s;z-index:90}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--cream);z-index:95;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-14px 0 40px rgba(46,24,34,.25)}
+.drawer.show{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.6rem;border-bottom:1px solid rgba(158,47,76,.18)}
+.dhead h3{font-family:var(--ff-disp);font-size:1.6rem;font-weight:700}
+.dclose{font-size:1.6rem;line-height:1;color:var(--rose-deep);transition:transform .3s}
+.dclose:hover{transform:rotate(90deg)}
+.ditems{flex:1;overflow-y:auto;padding:1.2rem 1.6rem}
+.ditem{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px dashed rgba(158,47,76,.2);animation:cardIn .4s both}
+.ditem img{width:64px;height:64px;object-fit:cover;border-radius:6px;filter:sepia(.28) saturate(1.25) hue-rotate(-10deg)}
+.ditem h5{font-family:var(--ff-disp);font-size:1.1rem;font-weight:700;line-height:1.1}
+.ditem .meta{font-size:.72rem;color:var(--ink-soft);margin-top:.1rem}
+.ditem .each{font-size:.8rem;color:var(--ink-soft)}
+.qty{display:flex;align-items:center;gap:.6rem;margin-top:.4rem}
+.qty button{width:24px;height:24px;border-radius:50%;background:var(--blush);color:var(--rose-deep);font-weight:700;line-height:1;transition:background .2s}
+.qty button:hover{background:var(--rose);color:#fff}
+.ditem .lt{font-family:var(--ff-disp);font-weight:700;color:var(--rose-deep);font-size:1.1rem;text-align:right}
+.drem{font-size:.72rem;color:var(--ink-soft);text-decoration:underline;margin-top:.3rem}
+.drem:hover{color:var(--rose-deep)}
+.dempty{text-align:center;padding:3rem 1rem;color:var(--ink-soft)}
+.dempty .big{font-size:2.6rem}
+.dfoot{padding:1.4rem 1.6rem;border-top:1px solid rgba(158,47,76,.18);background:var(--paper)}
+.shipbar{height:7px;background:var(--blush);border-radius:99px;overflow:hidden;margin:.5rem 0 .9rem}
+.shipbar div{height:100%;background:linear-gradient(90deg,var(--rose),var(--rose-deep));width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.shipmsg{font-size:.82rem;color:var(--ink-soft)}
+.shipmsg b{color:var(--rose-deep)}
+.drow{display:flex;justify-content:space-between;font-family:var(--ff-disp);font-size:1.35rem;font-weight:700;margin:.7rem 0 1.1rem}
+.drow span:last-child{color:var(--rose-deep)}
+.checkout{width:100%;justify-content:center}
+.thanks{display:none;text-align:center;padding:1.5rem 0 .5rem}
+.thanks .big{font-size:2.4rem}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:1.4rem;bottom:1.4rem;z-index:100;background:var(--plum);color:var(--cream);padding:.95rem 1.4rem;border-radius:8px;font-size:.9rem;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;gap:.7rem;align-items:center;max-width:calc(100vw - 2.8rem)}
+.toast.show{transform:none}
+.toast .ok{color:#F4B8C5;font-size:1.15rem}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;padding-top:3rem}
+  .postcards{height:480px;max-width:560px}
+  .process,.about{grid-template-columns:1fr;gap:3rem}
+  .process-left{position:static}
+  .build-grid{grid-template-columns:1fr}
+  .bq-card{position:static}
+  .notes{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .note:nth-child(2){margin-top:0}
+  .fwrap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav.main{display:none}
+  .burger{display:flex}
+  .mnav{display:block;position:fixed;inset:0;top:62px;background:var(--cream);z-index:55;padding:1.5rem 1.6rem 2.5rem;transform:translateY(-110%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+  .mnav.show{transform:none}
+  .mnav a{display:block;font-family:var(--ff-disp);font-size:1.7rem;font-weight:700;padding:.7rem 0;border-bottom:1px dashed rgba(158,47,76,.25)}
+  .sec{padding:4rem 1.2rem}
+  .shop-bar{flex-direction:column;align-items:stretch}
+  .sortsel{align-self:flex-start}
+  .step-num{font-size:2.5rem}
+  .bpanel{padding:1.3rem 1.2rem}
+  .wrapgrid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .fwrap{grid-template-columns:1fr;gap:2.2rem;padding-top:3.2rem}
+  .postcards{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none;margin-top:1rem}
+  .pcard{position:static;width:auto}
+  .p1{grid-column:1/-1;transform:rotate(-2deg)}
+  .p2{transform:rotate(2deg)}
+  .p3{transform:rotate(-1.5deg)}
+  .seal{width:82px;height:82px;top:-28px;right:4px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+  .trust{gap:1.4rem}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .step{gap:1.1rem;padding:1.8rem 0}
+  .facts{gap:1.6rem}
+  .dhead,.dfoot{padding-left:1.2rem;padding-right:1.2rem}
+  .ditems{padding:1rem 1.2rem}
+  .qty-row{gap:1rem}
+  .qty-big{width:auto;min-width:96px}
+  .qty-big #qtyNum{font-size:2.4rem}
+}
+@media(max-width:400px){
+  .hwrap{padding:.7rem .9rem;gap:.8rem}
+  .logo svg{width:36px;height:36px}
+  .logo-name{font-size:1.2rem}
+  .cart-btn{padding:.55rem .8rem;font-size:.8rem}
+  .grid{grid-template-columns:1fr}
+  .toast{left:.8rem;bottom:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .petal{display:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<div class="topline">🎀&nbsp; <b>Čerstvo otvorený obchodík</b> — každý kus tvorím osobne &nbsp;·&nbsp; kytica až zo <b>100 ruží</b> &nbsp;·&nbsp; doprava zadarmo nad 40 € 🎀</div>
+
+<header id="header">
+  <div class="hwrap">
+    <a class="logo" href="#" aria-label="Růžičky od Katky — domov">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 30c1.5-10 12-9 12 1 0 8-8 12-12 12s-12-4-12-12c0-10 10.5-11 12-1z" fill="none" stroke="#8FA785" stroke-width="2"/><path d="M24 6c7 0 11 4.6 11 9.6S30.6 25 24 25 13 20.6 13 15.6 17 6 24 6z" fill="#C94F6D"/><path d="M24 9.2c4.6 0 7.4 2.9 7.4 6S28.6 21.4 24 21.4 16.6 18.3 16.6 15.2 19.4 9.2 24 9.2z" fill="#9E2F4C"/><path d="M24 12.4c2.6 0 4.2 1.5 4.2 3.1 0 1.7-1.9 2.9-4.2 2.9s-4.2-1.2-4.2-2.9c0-1.6 1.6-3.1 4.2-3.1z" fill="#F4D3DA"/></svg>
+      <span class="logo-name">Růžičky<em>od Katky</em></span>
+    </a>
+    <nav class="main" aria-label="Hlavná navigácia">
+      <a href="#obchod">Kytice</a>
+      <a href="#namieru">Vyskladaj si</a>
+      <a href="#akotvorim">Ako tvorím</a>
+      <a href="#recenzie">Recenzie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="hactions">
+      <button class="cart-btn" id="cartBtn" aria-label="Otvoriť košík">🧺 <span class="cart-txt">Košík</span> <span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobilná navigácia">
+  <a href="#obchod">Kytice</a><a href="#namieru">Vyskladaj si</a><a href="#akotvorim">Ako tvorím</a><a href="#recenzie">Recenzie</a><a href="#kontakt">Kontakt</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div>
+    <p class="eyebrow">Čerstvý handmade ateliér · Slovensko</p>
+    <h1 class="lines" id="heroTitle">
+      <span class="ln"><span>Nezvädnú vám.</span></span>
+      <span class="ln"><span><em>Nikdy.</em></span></span>
+      <span class="ln"><span>Ruže šité zo stuhy.</span></span>
+    </h1>
+    <p class="lead">Volám sa Katka a už dva mesiace strihám, tvarujem a šijem lupienky z <b>kvalitnej saténovej stuhy</b>. Vyskladajte si vlastnú kyticu — od jednej ruže až po <b>sto</b>. Bez vody, bez vädnutia, s láskou.</p>
+    <div class="hero-cta">
+      <a href="#namieru" class="btn">Vyskladať kyticu →</a>
+      <a href="#obchod" class="btn ghost">Hotové kytice</a>
+      <span class="hero-note">♥ tvorím už 2. mesiac</span>
+    </div>
+    <div class="trust">
+      <div><b>28</b>vytvorených kytíc</div>
+      <div><b>5 ★</b>moje prvé recenzie</div>
+      <div><b>1–100</b>ruží v jednej kytici</div>
+    </div>
+  </div>
+  <div class="postcards" aria-hidden="false">
+    <figure class="pcard p1"><span class="tape"></span><img src="https://picsum.photos/seed/ribbon-roses-bouquet/460/540" alt="Kytica ružových ruží zo stuhy"><figcaption>kytica „Romantika“</figcaption></figure>
+    <figure class="pcard p2"><span class="tape"></span><img src="https://picsum.photos/seed/satin-ribbon-craft/440/500" alt="Detail ručne šitých lupienkov"><figcaption>lupienok po lupienku…</figcaption></figure>
+    <figure class="pcard p3"><span class="tape"></span><img src="https://picsum.photos/seed/rose-gift-box/470/430" alt="Darčekový box s ružou zo stuhy"><figcaption>balené vždy ako darček</figcaption></figure>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+        <text font-size="11.5" letter-spacing="2.5" fill="#9E2F4C" font-weight="700"><textPath href="#circ">RUČNE VYROBENÉ • SATÉN • OD KATKY • </textPath></text>
+        <path d="M60 48c7 0 11 4.4 11 9.2S66.6 66 60 66s-11-3.6-11-8.8S53 48 60 48zm0 4c3.8 0 6.2 2.2 6.2 4.6 0 2.6-2.6 4.2-6.2 4.2s-6.2-1.6-6.2-4.2c0-2.4 2.4-4.6 6.2-4.6z" fill="#C94F6D" fill-rule="evenodd"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- ============ SHOP ============ -->
+<section class="sec" id="obchod">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Obchodík</p>
+    <h2>Hotové kytice, čo <em>nezvädnú</em></h2>
+    <p class="sub">Obchodík je otvorený len pár týždňov, preto každý kus vzniká priamo u mňa doma — žiadny sklad, žiadna veľkovýroba. Ak chcete niečo úplne vlastné, <a href="#namieru" style="text-decoration:underline;color:var(--rose-deep);font-weight:700">vyskladajte si kyticu na mieru</a>.</p>
+  </div>
+  <div class="shop-bar reveal">
+    <div class="filters" id="filters">
+      <button class="chip on" data-cat="all">Všetko</button>
+      <button class="chip" data-cat="kytice">Kytice</button>
+      <button class="chip" data-cat="boxy">Boxy</button>
+      <button class="chip" data-cat="mini">Mini ružičky</button>
+      <button class="chip" data-cat="doplnky">Doplnky</button>
+    </div>
+    <select class="sortsel" id="sort" aria-label="Zoradiť produkty">
+      <option value="pop">Odporúčané</option>
+      <option value="asc">Cena ↑</option>
+      <option value="desc">Cena ↓</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<div class="build-band" id="namieru">
+<section class="sec">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Konfigurátor na mieru</p>
+    <h2>Vyskladaj si <em>vlastnú kyticu</em> — až zo 100 ruží</h2>
+    <p class="sub">Od jednej ružičky po veľkolepý bukét. Vyber počet, farby, balenie aj doplnky — cena sa počíta priebežne a hotovú kyticu si rovno vložíš do košíka. <span class="hand-note">pri väčšom počte ruží máš zľavu ♥</span></p>
+  </div>
+  <div class="build-grid">
+    <div>
+      <!-- 1 počet -->
+      <div class="bpanel reveal">
+        <h3><span class="stepdot">1</span>Koľko ruží?</h3>
+        <p class="hint">Posuň si presne toľko, koľko chceš darovať. Čím viac ruží, tým nižšia cena za kus.</p>
+        <div class="qty-row">
+          <div class="qty-big"><span id="qtyNum">7</span><small id="qtyWord">ruží</small></div>
+          <input type="range" id="qtyRange" min="1" max="100" value="7" aria-label="Počet ruží od 1 do 100">
+        </div>
+        <div class="qchips" id="qchips">
+          <button class="qchip" data-q="1">1</button>
+          <button class="qchip on" data-q="7">7</button>
+          <button class="qchip" data-q="12">12</button>
+          <button class="qchip" data-q="25">25</button>
+          <button class="qchip" data-q="50">50</button>
+          <button class="qchip" data-q="100">100 💯</button>
+        </div>
+        <p class="tier-note" id="tierNote"></p>
+      </div>
+
+      <!-- 2 farby -->
+      <div class="bpanel reveal">
+        <h3><span class="stepdot">2</span>Aká farba?</h3>
+        <p class="hint">Vyber hlavnú farbu — alebo zapni mix a pridaj druhú farbu. Každá tretia ruža bude v nej.</p>
+        <div class="swrow" id="sw1"></div>
+        <p class="swname">Hlavná farba: <b id="c1name">ružová</b></p>
+        <label class="opt" style="margin-top:.8rem"><input type="checkbox" id="mixTgl"><span>🎨 Chcem mix dvoch farieb</span></label>
+        <div id="row2">
+          <div class="swrow" id="sw2"></div>
+          <p class="swname">Doplnková farba: <b id="c2name">—</b></p>
+        </div>
+      </div>
+
+      <!-- 3 balenie -->
+      <div class="bpanel reveal">
+        <h3><span class="stepdot">3</span>Ako zabaliť?</h3>
+        <div class="wrapgrid">
+          <label class="wrapopt"><input type="radio" name="wrap" value="kraft" checked>
+            <div class="wo"><b>Kraft papier</b><span>+0 €</span><em>prírodný papier + stuha</em></div></label>
+          <label class="wrapopt"><input type="radio" name="wrap" value="pastel">
+            <div class="wo"><b>Pastelový papier</b><span>+2 €</span><em>jemný papier s čipkou</em></div></label>
+          <label class="wrapopt"><input type="radio" name="wrap" value="box">
+            <div class="wo"><b>Darčekový box</b><span>+6 €</span><em>krabica s viečkom a výplňou</em></div></label>
+        </div>
+      </div>
+
+      <!-- 4 doplnky -->
+      <div class="bpanel reveal">
+        <h3><span class="stepdot">4</span>Doplnky</h3>
+        <p class="hint">Malé veci, ktoré urobia veľkú radosť.</p>
+        <div class="opts" id="extras">
+          <label class="extra"><input type="checkbox" value="perlicky"><span>Perličkový závoj <b>+2 €</b></span></label>
+          <label class="extra"><input type="checkbox" value="zelen"><span>Saténová zeleň <b>+4 €</b></span></label>
+          <label class="extra"><input type="checkbox" value="masla"><span>Stužková mašľa <b>+1,50 €</b></span></label>
+          <label class="extra"><input type="checkbox" value="eukalyptus"><span>Eukalyptus zo stuhy <b>+3,50 €</b></span></label>
+          <label class="extra"><input type="checkbox" value="vona"><span>Kvapka ružového oleja <b>+2 €</b></span></label>
+          <label class="extra"><input type="checkbox" value="visacka" checked><span>Ručne písaná visačka <b>zadarmo</b></span></label>
+        </div>
+      </div>
+
+      <!-- 5 príležitosť -->
+      <div class="bpanel reveal">
+        <h3><span class="stepdot">5</span>Príležitosť a venovanie</h3>
+        <div class="opts" id="occRow" style="margin-bottom:1rem">
+          <label class="opt"><input type="radio" name="occ" value="Len tak ♥" checked><span>Len tak ♥</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Poďakovanie"><span>Poďakovanie</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Výročie"><span>Výročie</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Narodeniny"><span>Narodeniny</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Deň matiek"><span>Deň matiek</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Ospravedlnenie"><span>Ospravedlnenie</span></label>
+        </div>
+        <textarea id="bmsg" rows="3" placeholder="Napíš venovanie — prepíšem ho ručne na kartičku. Napr. „Pre najlepšiu mamu na svete ♥“"></textarea>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="bq-card reveal" style="transition-delay:.15s">
+      <h3>Tvoja kytica</h3>
+      <div class="bq-circle" id="bqCircle" aria-hidden="true"></div>
+      <div class="bsum">
+        <div class="row"><span>Počet ruží</span><b id="sCount">7 ruží</b></div>
+        <div class="row"><span>Farby</span><b id="sColors"></b></div>
+        <div class="row"><span>Balenie</span><b id="sWrap">Kraft papier</b></div>
+        <div class="row"><span>Doplnky</span><b id="sExtras">Ručne písaná visačka</b></div>
+        <div class="row"><span>Príležitosť</span><b id="sOcc">Len tak ♥</b></div>
+      </div>
+      <p class="bmsg" id="sMsg">„Venovanie ešte len píšeš…“</p>
+      <div class="bprice">
+        <div class="prow"><span id="pRosesLabel">7 × 3,60 €</span><span id="pRoses">25,20 €</span></div>
+        <div class="prow"><span>Balenie</span><span id="pWrap">0,00 €</span></div>
+        <div class="prow"><span>Doplnky</span><span id="pExtras">0,00 €</span></div>
+        <div class="ptotal"><span>Spolu</span><span id="pTotal">25,20 €</span></div>
+        <span class="save-tag" id="saveTag" style="display:none"></span>
+      </div>
+      <button class="btn bq-add" id="bqAdd">🧺 Vložiť kyticu do košíka</button>
+      <p class="bq-note">Vyrobené na mieru · dodanie 5–10 dní · každý kus je originál</p>
+    </div>
+  </div>
+  <p style="margin-top:2.4rem;text-align:center;color:var(--ink-soft);font-size:.92rem" class="reveal">Chceš <b>viac ako 100 ruží</b> (výzdoba, firemné poďakovanie)? Napíš mi na <a href="mailto:ahoj@ruzickyodkatky.sk" style="color:var(--rose-deep);font-weight:700;text-decoration:underline">ahoj@ruzickyodkatky.sk</a> — niečo vymyslíme. 🌹</p>
+</section>
+</div>
+
+<!-- ============ PROCESS ============ -->
+<div class="process-band" id="akotvorim">
+  <section class="sec process">
+    <div class="process-left reveal">
+      <p class="eyebrow">Ako tvorím</p>
+      <h2 class="lines"><span class="ln"><span>Cesta jednej ruže</span></span><span class="ln"><span><em>zo stuhy</em></span></span></h2>
+      <p class="sub" style="color:var(--ink-soft);margin-top:1rem">Jedna kytica mi zatiaľ zaberie aj 10 hodín — ale každá ďalšia je o niečo rýchlejšia a krajšia. Sto ruží? To je už malé dobrodružstvo, no zvládnem aj to.</p>
+      <div class="pic kb"><span class="tape"></span><img src="https://picsum.photos/seed/katka-atelier-workshop/520/400" alt="Ateliér Katky počas práce"></div>
+    </div>
+    <div>
+      <div class="step reveal"><div class="step-num">01</div><div><h3>Výber stuhy</h3><p>Začínam výberom saténových stúh — zatiaľ od lokálnych galantérií. Farby ladím podľa príležitosti aj ročného obdobia.</p><div class="kb"><img src="https://picsum.photos/seed/ribbon-spools-colors/620/300" alt="Farebné stuhy"></div></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div><h3>Strihanie lupienkov</h3><p>Každý lupienok strihám ručne nožnicami — žiadne strojové výseky. Preto nie sú dva úplne rovnaké a preto kytica pôsobí tak živo.</p><div class="kb"><img src="https://picsum.photos/seed/scissors-satin-petals/620/300" alt="Strihanie lupienkov"></div></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div><h3>Tvarovanie ohňom</h3><p>Okraje lupienkov jemne tavím nad plameňom sviečky. Stuha sa zvlní do prirodzených kriviek, ktoré verné okopírujú živú ružu. (Áno, občas aj niečo pripálim — patrí to k učeniu.)</p><div class="kb"><img src="https://picsum.photos/seed/candle-flame-shaping/620/300" alt="Tvarovanie lupienkov nad plameňom"></div></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div><h3>Skladanie a šitie</h3><p>Lupienky skladám od srdiečka ruže smerom von a každý priebežne prišívam. Niť, ihla a trpezlivosť — to je celé kúzlo.</p><div class="kb"><img src="https://picsum.photos/seed/sewing-rose-petals/620/300" alt="Šitie ruže"></div></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div><h3>Aranžovanie a balenie</h3><p>Ruže viažem do kytíc, dopĺňam stuhami, zeleňou zo saténu a perličkami. Každý balík odchádza s ručne písaným venovaním.</p><div class="kb"><img src="https://picsum.photos/seed/gift-wrapping-kraft/620/300" alt="Balenie kytice"></div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="sec" id="recenzie">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Recenzie</p>
+    <h2>Moje <em>prvé</em> lístky od vás</h2>
+    <p class="sub">Obchodík má len pár týždňov, no tieto slová už visia nad mojím pracovným stolom. Každé jedno si vážim.</p>
+  </div>
+  <div class="notes">
+    <div class="note reveal"><div class="stars">★★★★★</div><blockquote>„Objednávala som si medzi prvými, zo zvedavosti. Kytica pre mamu k narodeninám bola krajšia, než som čakala. Určite sa vrátim.“</blockquote><cite>— Zuzka, Košice</cite></div>
+    <div class="note reveal" style="transition-delay:.12s"><div class="stars">★★★★★</div><blockquote>„Katka tvorí len krátko, ale vidno, že do toho dáva srdce. Krabička s ružou pre moju babku — dojemná a krásne zabalená.“</blockquote><cite>— Michaela, Bratislava</cite></div>
+    <div class="note reveal" style="transition-delay:.24s"><div class="stars">★★★★★</div><blockquote>„Kúpil som jednu ružu pre priateľku len tak. Venovanie, balenie, detaily — všetko perfektné. Novému obchodíku držím palce!“</blockquote><cite>— Tomáš, Žilina</cite></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<div class="about-band" id="o-mne">
+  <section class="sec about">
+    <div class="about-pic reveal"><span class="tape t1"></span><span class="tape t2"></span><img src="https://picsum.photos/seed/katka-portrait-florist/520/620" alt="Katka vo svojom ateliéri"></div>
+    <div class="reveal" style="transition-delay:.15s">
+      <p class="eyebrow">Kto tvorí</p>
+      <h2>Ahoj, som Katka — a ruže šijem <em>už dva mesiace</em></h2>
+      <p>Všetko sa začalo pred dvoma mesiacmi jednou stuhou a sviečkou na kuchynskom stole. Prvé ruže boli, úprimne, trochu krivé. Ale každá ďalšia bola krajšia — a ja som vedela, že chcem pokračovať.</p>
+      <p>Dnes je z kuchynského stola malý ateliér plný kotúčov saténu, nití a krabičiek s perličkami. Som ešte len na začiatku, a práve preto si každú jednu objednávku nesmiero vážim. Každý kus strihám, tvarujem a šijem sama — pomaly, ručne a s láskou.</p>
+      <div class="facts">
+        <div><b>28</b><span>vytvorených kytíc</span></div>
+        <div><b>40 m</b><span>prestrihanej stuhy</span></div>
+        <div><b>~220</b><span>lupienkov / kytica</span></div>
+      </div>
+      <span class="sign">s láskou, Katka ♥</span>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Otázky a odpovede</p>
+    <h2>Na čo sa <em>pýtate najčastejšie</em></h2>
+  </div>
+  <div class="faq-wrap reveal">
+    <div class="faq-item"><button class="faq-q">Ako sa o ružičky starať, aby vydržali roky?<span class="pl">+</span></button><div class="faq-a"><div><p>Úplne jednoducho — nepotrebujú vodu ani svetlo. Stačí ich raz za čas jemne prefúknuť fénom na studený vzduch. Nikdy ich neumývajte vodou, satén by stratil tvar.</p></div></div></div>
+    <div class="faq-item"><button class="faq-q">Zvládneš aj veľkú kyticu zo 100 ruží?<span class="pl">+</span></button><div class="faq-a"><div><p>Áno! Veľké kytice vyrábam na objednávku — pri 25 a viac ružiách dokonca klesá cena za kus. Počítaj však s tým, že veľký bukét mi zaberie viac času, preto ho objednaj radšej s predstihom.</p></div></div></div>
+    <div class="faq-item"><button class="faq-q">Ako dlho trvá doručenie?<span class="pl">+</span></button><div class="faq-a"><div><p>Keďže tvorím v malom a len pár týždňov, objednávky vybavujem do 5–10 dní od objednávky. Veľké zákazky (50+ ruží) do 14 dní. Ak je kytica práve hotová, odosielam ju do 48 hodín.</p></div></div></div>
+    <div class="faq-item"><button class="faq-q">Dá sa kytica personalizovať?<span class="pl">+</span></button><div class="faq-a"><div><p>Samozrejme! V konfigurátore „Vyskladaj si“ vyberieš počet ruží, jednu alebo dve farby, balenie, doplnky a venovanie, ktoré ručne prepíšem na kartičku.</p></div></div></div>
+    <div class="faq-item"><button class="faq-q">Beriete aj svadobné alebo veľké objednávky?<span class="pl">+</span></button><div class="faq-a"><div><p>Budem úprimná — som na začiatku, takže veľké svadobné a firemné zákazky zatiaľ neberiem. Rada vám pripravím kyticu, box alebo objednávku do 100 ruží. Keď naberiem skúsenosti, svadby určite pribudnú.</p></div></div></div>
+    <div class="faq-item"><button class="faq-q">Čo ak sa kytica pri preprave poškodí?<span class="pl">+</span></button><div class="faq-a"><div><p>Kytice balím do pevnej krabice s výplňou, no ak sa predsa niečo stane, do 3 dní mi pošlite fotku a ja ju opravím alebo vyrobím novú. Chcem, aby ste boli spokojní.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="kontakt">
+  <div class="fwrap">
+    <div>
+      <p class="flogo">Růžičky <em>od Katky</em></p>
+      <p style="margin-top:.9rem">Čerstvý handmade obchodík s nezvädnúcimi ružami zo saténových stúh. Dva mesiace starý, no s veľkou láskou k detailu — priamo zo srdca Slovenska.</p>
+      <p style="font-family:var(--ff-hand);font-size:1.2rem;color:#D9A6B5;margin-top:.8rem">každá ruža nesie kúsok môjho času ♥</p>
+    </div>
+    <div>
+      <h4>Navigácia</h4>
+      <ul>
+        <li><a href="#obchod">Hotové kytice</a></li>
+        <li><a href="#namieru">Vyskladaj si kyticu</a></li>
+        <li><a href="#akotvorim">Ako tvorím</a></li>
+        <li><a href="#recenzie">Recenzie</a></li>
+        <li><a href="#faq">Časté otázky</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <ul>
+        <li>📮 <a href="mailto:ahoj@ruzickyodkatky.sk">ahoj@ruzickyodkatky.sk</a></li>
+        <li>📱 +421 900 123 456</li>
+        <li>📍 Ateliér: Banská Štiavnica</li>
+        <li>🕯️ Po–Pia 9:00–17:00</li>
+        <li>📸 <a href="#">@ruzicky.od.katky</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Nenechajte si ujsť novinky</h4>
+      <p>Rastiem spolu s vami — nové farby a sezónne kytice pošlem e-mailom. Žiadny spam, sľubujem.</p>
+      <form class="nlrow" id="nlform">
+        <input type="email" required placeholder="vas@email.sk" aria-label="E-mail pre odber noviniek">
+        <button type="submit">Odoberať</button>
+      </form>
+      <p id="nlmsg" style="display:none;color:#F4B8C5;font-weight:700">🌹 Ďakujeme, ste na zozname!</p>
+    </div>
+  </div>
+  <div class="fbottom">© <span id="year"></span> Růžičky od Katky · vyrobené ručne s láskou na Slovensku · <span style="font-family:var(--ff-hand);font-size:1.15rem;color:#D9A6B5">ďakujem, že podporujete začínajúci handmade ♥</span></div>
+</footer>
+
+<!-- ============ CART ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Nákupný košík">
+  <div class="dhead"><h3>🧺 Váš košík</h3><button class="dclose" id="dclose" aria-label="Zavrieť košík">×</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <p class="shipmsg" id="shipMsg"></p>
+    <div class="shipbar"><div id="shipBar"></div></div>
+    <div class="drow"><span>Spolu</span><span id="dtotal">0,00 €</span></div>
+    <button class="btn checkout" id="checkout">Dokončiť objednávku →</button>
+    <div class="thanks" id="thanks"><div class="big">🌹</div><p style="font-weight:700;font-family:var(--ff-disp);font-size:1.3rem">Ďakujeme za objednávku!</p><p style="font-size:.85rem;color:var(--ink-soft)">Toto je ukážková stránka — v ostrej verzii by tu nasledovala platba a potvrdenie e-mailom.</p></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><span class="ok">✓</span><span id="toastMsg"></span></div>
+
+<script>
+/* ================= HELPERS ================= */
+const fmt=n=>n.toFixed(2).replace(".",",")+" €";
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
+const pluralRuza=n=>n===1?"ruža":(n>=2&&n<=4?"ruže":"ruží");
+
+/* ================= PETALS ================= */
+if(!reduced){
+  const pw=$("#petals");
+  for(let i=0;i<11;i++){
+    const p=document.createElement("span");p.className="petal";
+    const s=9+Math.random()*11;
+    p.style.left=(Math.random()*100)+"%";
+    p.style.width=s+"px";p.style.height=(s*0.85)+"px";
+    p.style.setProperty("--d",(9+Math.random()*9)+"s");
+    p.style.setProperty("--dl",(-Math.random()*14)+"s");
+    p.style.setProperty("--sw",(Math.random()*120-60)+"px");
+    pw.appendChild(p);
+  }
+}
+
+/* ================= MARQUEE ================= */
+(function(){
+  const items=["✿ čerstvý ateliér otvorený s láskou","✿ kytica od 1 do 100 ruží","✿ ručne šité lupienok po lupienku","✿ 100 % saténová stuha","✿ darčekové balenie v cene","✿ ručne písané venovanie","✿ nezvädne nikdy","✿ vyrobené na Slovensku"];
+  const half=items.map(t=>`<span>${t}</span>`).join("");
+  $("#mq").innerHTML=half+half;
+})();
+
+/* ================= SHOP ================= */
+const PRODUCTS=[
+ {id:1,name:"Kytica „Romantika“",cat:"kytice",price:34,desc:"7 ružových ruží so saténovou zeleňou a mašľou.",badge:"Obľúbená",seed:"pink-ribbon-bouquet",pop:98},
+ {id:2,name:"Kytica „Carmen“",cat:"kytice",price:36,desc:"Bordová klasika pre veľké vyhlásenia lásky.",badge:"",seed:"burgundy-rose-bouquet",pop:84},
+ {id:3,name:"Kytica „Nevinnosť“",cat:"kytice",price:39,desc:"Krémovo-biela kytica s perličkami — nežná ako svadobné ráno.",badge:"Novinka",seed:"white-cream-ribbon-bouquet",pop:91},
+ {id:4,name:"Box „Pre mamu“",cat:"boxy",price:19,desc:"Jedna ruža v darčekovej krabičke s venovaním.",badge:"Darček",seed:"rose-gift-box-pink",pop:95},
+ {id:5,name:"Box „Tucet“",cat:"boxy",price:42,desc:"12 ruží vo farbe podľa vášho výberu, v elegantnom boxe.",badge:"",seed:"dozen-roses-box",pop:77},
+ {id:6,name:"Mini ružička v črepníku",cat:"mini",price:12,desc:"Drobná pozornosť na pracovný stôl či poličku.",badge:"Novinka",seed:"mini-rose-pot",pop:88},
+ {id:7,name:"Ružička na stonke",cat:"mini",price:8,desc:"Jedna dlhá ruža zabalená v papieri — ako od kvetinára.",badge:"",seed:"single-ribbon-rose",pop:70},
+ {id:8,name:"Brošňa „Púčik“",cat:"doplnky",price:9,desc:"Ružová brošňa zo stuhy na kabát či kabelku.",badge:"Novinka",seed:"rose-brooch-accessory",pop:63},
+ {id:9,name:"Sponka s ružičkou",cat:"doplnky",price:7,desc:"Jemná vlasová sponka s mini ružou — pre malé parádnice.",badge:"",seed:"rose-hair-clip",pop:60},
+ {id:10,name:"Kytica „Pastelka“",cat:"kytice",price:38,desc:"Mix pastelových odtieňov pre nežné duše.",badge:"",seed:"pastel-mixed-bouquet",pop:72}
+];
+const CATS={kytice:"Kytice",boxy:"Boxy",mini:"Mini ružičky",doplnky:"Doplnky"};
+let curCat="all",curSort="pop";
+function renderGrid(){
+  let list=PRODUCTS.filter(p=>curCat==="all"||p.cat===curCat);
+  if(curSort==="asc")list.sort((a,b)=>a.price-b.price);
+  else if(curSort==="desc")list.sort((a,b)=>b.price-a.price);
+  else list.sort((a,b)=>b.pop-a.pop);
+  $("#grid").innerHTML=list.map((p,i)=>`
+   <article class="card" style="animation-delay:${i*0.06}s">
+     <div class="card-img">
+       <img src="https://picsum.photos/seed/${p.seed}/440/330" alt="${p.name}" loading="lazy">
+       ${p.badge?`<span class="badge ${p.badge==="Novinka"||p.badge==="Darček"?"gold":""}">${p.badge}</span>`:""}
+     </div>
+     <div class="card-body">
+       <span class="card-cat">${CATS[p.cat]}</span>
+       <h3>${p.name}</h3><p>${p.desc}</p>
+       <div class="card-foot">
+         <span class="price">${fmt(p.price)}</span>
+         <button class="add-btn" data-add="${p.id}">+ Do košíka</button>
+       </div>
+     </div>
+   </article>`).join("");
+}
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  b.classList.add("on");curCat=b.dataset.cat;renderGrid();
+});
+$("#sort").addEventListener("change",e=>{curSort=e.target.value;renderGrid();});
+renderGrid();
+
+/* ================= CART ================= */
+let items=[];
+try{items=JSON.parse(localStorage.getItem("katka-cart-v2")||"[]");}catch(e){items=[];}
+const save=()=>{try{localStorage.setItem("katka-cart-v2",JSON.stringify(items));}catch(e){}};
+const FREE=40;
+const cartQty=()=>items.reduce((a,i)=>a+i.qty,0);
+const cartSum=()=>items.reduce((a,i)=>a+i.price*i.qty,0);
+function addItem(it){
+  if(it.key.startsWith("p")){
+    const f=items.find(x=>x.key===it.key);
+    if(f){f.qty++;renderCart();updateBadge(true);return;}
+  }
+  items.push({...it,qty:1});renderCart();updateBadge(true);
+}
+function updateBadge(bump){
+  const c=$("#cartCount");c.textContent=cartQty();
+  if(bump&&!reduced){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");}
+}
+let toastT;
+function toast(msg){
+  $("#toastMsg").textContent=msg;
+  const t=$("#toast");t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2500);
+}
+function renderCart(){
+  const box=$("#ditems");
+  if(!items.length){
+    box.innerHTML=`<div class="dempty"><div class="big">🥀</div><p style="margin-top:.6rem;font-weight:700">Košík je zatiaľ prázdny</p><p style="font-size:.85rem">Pridajte si prvú nezvädnúcu ružičku.</p></div>`;
+  }else{
+    box.innerHTML=items.map(it=>`
+      <div class="ditem">
+        <img src="https://picsum.photos/seed/${it.seed}/120/120" alt="${it.name}">
+        <div><h5>${it.name}</h5>${it.meta?`<div class="meta">${it.meta}</div>`:""}
+          <span class="each">${fmt(it.price)} / ks</span>
+          <div class="qty"><button data-q="-1" data-key="${it.key}" aria-label="menej">−</button><b>${it.qty}</b><button data-q="1" data-key="${it.key}" aria-label="viac">+</button></div>
+        </div>
+        <div><div class="lt">${fmt(it.price*it.qty)}</div><button class="drem" data-rem="${it.key}">odobrať</button></div>
+      </div>`).join("");
+  }
+  const sum=cartSum();
+  $("#dtotal").textContent=fmt(sum);
+  $("#shipBar").style.width=Math.min(sum/FREE*100,100)+"%";
+  $("#shipMsg").innerHTML=sum>=FREE?"🎉 <b>Doprava zadarmo!</b> Balík už len zabaliť.":(sum>0?`Do dopravy zadarmo vám chýba <b>${fmt(FREE-sum)}</b>.`:`Pri objednávke nad <b>${fmt(FREE)}</b> máte dopravu zadarmo.`);
+  $("#checkout").style.display=items.length?"":"none";
+  updateBadge(false);save();
+}
+document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]");
+  if(add){
+    const p=PRODUCTS.find(x=>x.id==add.dataset.add);
+    addItem({key:"p"+p.id,name:p.name,price:p.price,seed:p.seed,meta:CATS[p.cat]});
+    toast(`„${p.name}“ pridané do košíka`);
+    add.classList.add("added");add.textContent="✓ Pridané";
+    setTimeout(()=>{add.classList.remove("added");add.textContent="+ Do košíka";},1400);
+    return;
+  }
+  const q=e.target.closest("[data-q]");
+  if(q){
+    const it=items.find(x=>x.key===q.dataset.key);
+    if(it){it.qty+=+q.dataset.q;if(it.qty<=0)items=items.filter(x=>x!==it);}
+    renderCart();return;
+  }
+  const r=e.target.closest("[data-rem]");
+  if(r){items=items.filter(x=>x.key!==r.dataset.rem);renderCart();}
+});
+function openCart(){renderCart();$("#drawer").classList.add("show");$("#overlay").classList.add("show");document.body.style.overflow="hidden";}
+function closeCart(){$("#drawer").classList.remove("show");$("#overlay").classList.remove("show");document.body.style.overflow="";}
+$("#cartBtn").addEventListener("click",openCart);
+$("#dclose").addEventListener("click",closeCart);
+$("#overlay").addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+$("#checkout").addEventListener("click",()=>{
+  $("#checkout").style.display="none";$("#thanks").style.display="block";
+  items=[];save();updateBadge(false);
+  setTimeout(()=>{$("#thanks").style.display="none";renderCart();closeCart();},4200);
+});
+renderCart();
+
+/* ================= KONFIGURÁTOR ================= */
+const COLORS=[
+ {v:'#C94F6D',n:'ružová'},{v:'#8E1F3A',n:'bordová'},{v:'#F4E8DC',n:'krémová'},
+ {v:'#D98CA6',n:'pudrová'},{v:'#E8A87C',n:'broskyňová'},{v:'#C99B52',n:'zlatá'},
+ {v:'#B9A6CE',n:'levanduľová'},{v:'#B7C4A8',n:'sage zelená'}
+];
+const WRAPS={kraft:{n:'Kraft papier',p:0},pastel:{n:'Pastelový papier',p:2},box:{n:'Darčekový box',p:6}};
+const EXTRAS={perlicky:{n:'Perličkový závoj',p:2},zelen:{n:'Saténová zeleň',p:4},masla:{n:'Stužková mašľa',p:1.5},eukalyptus:{n:'Eukalyptus zo stuhy',p:3.5},vona:{n:'Kvapka ružového oleja',p:2},visacka:{n:'Ručne písaná visačka',p:0}};
+const B={qty:7,c1:COLORS[0],c2:null,wrap:'kraft'};
+const tierPrice=q=>q<=4?4:q<=9?3.6:q<=24?3.2:q<=49?2.9:q<=99?2.6:2.4;
+const nextTier=q=>q<=4?5:q<=9?10:q<=24?25:q<=49?50:q<=99?100:null;
+
+function buildSwatches(container,which){
+  container.innerHTML=COLORS.map((c,i)=>`<button class="swb ${which===1&&i===0?"on":""}" data-i="${i}" style="background:${c.v}" title="${c.n}" aria-label="${c.n}"></button>`).join("");
+  container.addEventListener("click",e=>{
+    const b=e.target.closest(".swb");if(!b)return;
+    const c=COLORS[+b.dataset.i];
+    if(which===1){B.c1=c;container.querySelectorAll(".swb").forEach(x=>x.classList.remove("on"));b.classList.add("on");}
+    else{B.c2=c;container.querySelectorAll(".swb").forEach(x=>x.classList.remove("on"));b.classList.add("on");}
+    updateBuilder();
+  });
+}
+buildSwatches($("#sw1"),1);buildSwatches($("#sw2"),2);
+
+$("#qtyRange").addEventListener("input",e=>{B.qty=+e.target.value;updateBuilder();});
+$("#qchips").addEventListener("click",e=>{
+  const b=e.target.closest(".qchip");if(!b)return;
+  B.qty=+b.dataset.q;updateBuilder();
+});
+$("#mixTgl").addEventListener("change",e=>{
+  $("#row2").classList.toggle("show",e.target.checked);
+  if(!e.target.checked)B.c2=null;
+  updateBuilder();
+});
+document.querySelectorAll('input[name="wrap"]').forEach(r=>r.addEventListener("change",()=>{B.wrap=r.value;updateBuilder();}));
+$("#extras").addEventListener("change",updateBuilder);
+$("#occRow").addEventListener("change",updateBuilder);
+$("#bmsg").addEventListener("input",updateBuilder);
+
+function updateBuilder(){
+  const q=B.qty;
+  $("#qtyNum").textContent=q;
+  $("#qtyWord").textContent=pluralRuza(q);
+  const rg=$("#qtyRange");rg.value=q;
+  rg.style.setProperty("--fill",((q-1)/99*100)+"%");
+  document.querySelectorAll(".qchip").forEach(c=>c.classList.toggle("on",+c.dataset.q===q));
+  const tp=tierPrice(q),nx=nextTier(q);
+  $("#tierNote").innerHTML=nx?`💡 Od <b>${nx} ruží</b> klesne cena na ${fmt(tierPrice(nx))} za kus.`:`🏆 Maximálna zľava — v konfigurátore viac nejde, ale 100+ ruží zvládnem po dohode 😉`;
+
+  /* preview kvetov (s fallbackom farby pre staršie prehliadače) */
+  const size=q<=7?26:q<=15?20:q<=25?16:q<=49?13:q<=79?11:9;
+  let dots="";
+  for(let i=1;i<=q;i++){
+    const ang=i*2.39996,r=42*Math.sqrt(i/q);
+    const x=(50+r*Math.cos(ang)).toFixed(2),y=(50+r*Math.sin(ang)).toFixed(2);
+    const col=(B.c2&&i%3===0)?B.c2.v:B.c1.v;
+    dots+=`<span class="fl" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:${col};background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0%, ${col} 48%, color-mix(in srgb, ${col} 55%, #2E1822) 100%)"></span>`;
+  }
+  $("#bqCircle").innerHTML=dots;
+
+  /* zhrnutie */
+  $("#sCount").textContent=`${q} ${pluralRuza(q)}`;
+  $("#c1name").textContent=B.c1.n;
+  $("#c2name").textContent=B.c2?B.c2.n:"—";
+  $("#sColors").innerHTML=B.c2?`${B.c1.n} + ${B.c2.n} (mix)<span class="bdot" style="background:${B.c1.v}"></span><span class="bdot" style="background:${B.c2.v}"></span>`:`${B.c1.n}<span class="bdot" style="background:${B.c1.v}"></span>`;
+  $("#sWrap").textContent=WRAPS[B.wrap].n;
+  const chosen=[...document.querySelectorAll("#extras input:checked")].map(i=>EXTRAS[i.value].n);
+  $("#sExtras").textContent=chosen.length?chosen.join(", "):"žiadne";
+  const occ=document.querySelector('input[name="occ"]:checked').value;
+  $("#sOcc").textContent=occ;
+  const msg=$("#bmsg").value.trim();
+  $("#sMsg").textContent=msg?`„${msg}“`:"„Venovanie ešte len píšeš…“";
+
+  /* cena */
+  const pRoses=q*tp,pWrap=WRAPS[B.wrap].p,pEx=[...document.querySelectorAll("#extras input:checked")].reduce((s,i)=>s+EXTRAS[i.value].p,0);
+  const total=pRoses+pWrap+pEx;
+  $("#pRosesLabel").textContent=`${q} × ${fmt(tp)}`;
+  $("#pRoses").textContent=fmt(pRoses);
+  $("#pWrap").textContent=fmt(pWrap);
+  $("#pExtras").textContent=fmt(pEx);
+  $("#pTotal").textContent=fmt(total);
+  const uspora=(4-tp)*q;
+  const st=$("#saveTag");
+  if(uspora>0.5){st.style.display="inline-block";st.textContent=`🎀 Oproti cene za 1 kus ušetríš ${fmt(uspora)}`;}
+  else st.style.display="none";
+}
+$("#bqAdd").addEventListener("click",e=>{
+  const q=B.qty,tp=tierPrice(q);
+  const total=q*tp+WRAPS[B.wrap].p+[...document.querySelectorAll("#extras input:checked")].reduce((s,i)=>s+EXTRAS[i.value].p,0);
+  const chosen=[...document.querySelectorAll("#extras input:checked")].map(i=>EXTRAS[i.value].n);
+  const meta=`${q} ${pluralRuza(q)} · ${B.c1.n}${B.c2?" + "+B.c2.n+" mix":""} · ${WRAPS[B.wrap].n}${chosen.length?" · "+chosen.join(", "):""}`;
+  addItem({key:"c"+Date.now(),name:"Kytica na mieru",price:total,seed:"custom-bouquet-builder",meta});
+  toast(`Tvoja kytica (${q} ${pluralRuza(q)}) je v košíku 🌹`);
+  const b=e.currentTarget;b.textContent="✓ Pridané do košíka";
+  setTimeout(()=>b.textContent="🧺 Vložiť kyticu do košíka",1600);
+});
+updateBuilder();
+
+/* ================= FAQ ================= */
+document.querySelectorAll(".faq-q").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const item=btn.parentElement,open=item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i=>i.classList.remove("open"));
+    if(!open)item.classList.add("open");
+  });
+});
+
+/* ================= NEWSLETTER ================= */
+$("#nlform").addEventListener("submit",e=>{
+  e.preventDefault();
+  $("#nlform").style.display="none";
+  $("#nlmsg").style.display="block";
+});
+
+/* ================= REVEALS ================= */
+const io=new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+},{threshold:.16});
+document.querySelectorAll(".reveal, .lines").forEach(el=>io.observe(el));
+
+/* ================= MISC ================= */
+window.addEventListener("scroll",()=>$("#header").classList.toggle("scrolled",scrollY>10),{passive:true});
+$("#burger").addEventListener("click",()=>$("#mnav").classList.toggle("show"));
+document.querySelectorAll("#mnav a").forEach(a=>a.addEventListener("click",()=>$("#mnav").classList.remove("show")));
+$("#year").textContent=new Date().getFullYear();
+setTimeout(()=>$("#heroTitle").classList.add("in"),120);
+</script>
+</body>
+</html>
